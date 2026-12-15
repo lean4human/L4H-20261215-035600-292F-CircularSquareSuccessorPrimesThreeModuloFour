@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "455ce8a21def33303484f27d3ef4bd51805e8711130a2a89278b15be1faf4ac7",
+      "source": {
+        "revision": "1c519b4044dec56e5718d377a65e3ae6d379bbe6",
+        "path": "README.md",
+        "sha256": "dd8b3d44c925c2f6a635df98c27763880bc9fe327dfa1da0882a39b7d8ec8e8a",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page 14, Conjecture 3.15, second existence assertion, beginning “Also, there is”, dated 16 September 2013.",
+        "prior_credit": "Sun stated the conjecture in 2013, proved the necessity of the last entry after fixing the first entry at zero, and gave a witness for size nine in Remark 3.15."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there always exist a circular permutation $(j_0,j_1,\\ldots,j_n)$ of $\\{0,1,\\ldots,n\\}$ with $j_0=0$ and $j_n=1$ such that $4(j_k^2+j_{k+1})-1$ is prime for every $k=0,\\ldots,n$, where $j_{n+1}=j_0$?",
+          "title": "Sun’s Conjecture 3.15 on circular permutations with primes congruent to three modulo four",
+          "value": "Formalizing this claim specifies the prime constraint on directed edges together with the prescribed closing edge from one to zero."
+        },
+        "zh": {
+          "statement": "是否总存在 $\\{0,1,\\ldots,n\\}$ 的一个循环排列 $(j_0,j_1,\\ldots,j_n)$，满足 $j_0=0$、$j_n=1$，且对每个 $k=0,\\ldots,n$，$4(j_k^2+j_{k+1})-1$ 都是素数？这里规定 $j_{n+1}=j_0$。",
+          "title": "孙智伟关于模四余三素数的循环排列猜想 3.15",
+          "value": "该形式化明确了每条有向边的素性条件，并保留原题指定的从一回到零的闭合边。"
+        }
+      }
+    }
+  }
 }
