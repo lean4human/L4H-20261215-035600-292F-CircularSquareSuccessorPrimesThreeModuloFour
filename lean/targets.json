@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "455ce8a21def33303484f27d3ef4bd51805e8711130a2a89278b15be1faf4ac7",
-      "source": {
-        "revision": "5ea317ed9298e0e52ada1c239bea929bdb7ff47a",
-        "path": "README.md",
-        "sha256": "a80fb458c414c40178de22fc186ad7d38354b963c475e2ffa154d30481246f4a",
-        "authors": [
-          "Zhi-Wei Sun"
-        ],
-        "locator": "Page 14, Conjecture 3.15, second existence assertion, beginning “Also, there is”, dated 16 September 2013.",
-        "prior_credit": "Sun stated the conjecture in 2013, proved the necessity of the last entry after fixing the first entry at zero, and gave a witness with ten entries for the parameter value nine in Remark 3.15."
-      },
       "reading": {
         "en": {
           "statement": "Does there always exist a circular permutation $(j_0,j_1,\\ldots,j_n)$ of $\\{0,1,\\ldots,n\\}$ with $j_0=0$ and $j_n=1$ such that $4(j_k^2+j_{k+1})-1$ is prime for every $k=0,\\ldots,n$, where $j_{n+1}=j_0$?",
@@ -35,7 +23,43 @@
           "title": "孙智伟关于模四余三素数的循环排列猜想 3.15",
           "value": "该形式化明确了每条有向边的素性条件，并保留原题指定的从一回到零的闭合边。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 时蕴含前件为假。n=1 时唯一满足端点的排列是 (0,1)，两条边的检查值均为 3。n=2 与 n=4 均纳入量词。任一见证候选的相邻条目 x≠y 使 1≤x²+y≤n²+n−1，故自然数减法与整数式一致。闭合边恒为 1→0。",
+        "correspondence": {
+          "conclusion": "对每个 n≥1，存在同一个双射 e 同时满足两个端点与每条边的素性。展开纸面写法后，量词依序为 ∀ n≥1，∃ j，∀ k∈{0,…,n}，∃ p∈ℕ，使 p 为素数、p≡3 (mod 4) 且 p+1=4(jₖ²+jₖ₊₁)。各边的 p 可依 k 变化，也可重复。",
+          "correspondence": "README 第 1、5、9、13 行与管理记录的英文题名、陈述、来源及假设逐字对应（题名去掉 Markdown 标题标记）。中文表达同一量词与边条件。Target 第 4–8 行用正自然数、有限双射、两条等式和对全部位置的全称量词实现正整数、循环排列、首末项与逐边素性。",
+          "definitions": "Fin (n+1) 的值是 0,…,n。e : Fin (n+1) ≃ Fin (n+1) 是位置到条目的一一对应，jₖ=(e k).val。finRotate (n+1) 将位置 k 送到 (k+1) mod (n+1)，并将 Fin.last n 送回 0。对边 x→y，令 s=x²+y。第二句的素数唯一由 p=4s−1 确定，且 p≡3 (mod 4)。",
+          "hypotheses": "外层参数仅要求 n≥1，无上界。区间包含 0 与 n。见证须使用区间所有条目各一次，且满足 j₀=0、jₙ=1。素性须对该见证的全部 n+1 条有向边成立。",
+          "reviewer": "site-review-uQyVFhBfvwvbX7Bkx84PleSBfpVCe4cR6gBH26nI5HQ",
+          "scope": "登记定位为 3.15 的第二个存在断言。第一支使用 4(x²+y)+1。两支各允许自己的见证。备注给出固定起点后的末项必要性、两支各一个实例及数据引文。差分方向及有限域原根的核对见来源完整性论证。 https://arxiv.org/pdf/1309.1679v9#page=14",
+          "source_statement": "猜想 3.15（2013-09-16）首句为 “Let n by any positive integer”，按 be 解读。设 n∈ℤ、n≥1。第一句要求存在 0 至 n 的循环排列 (i₀,…,iₙ)，使每条有向边的 iₖ²+iₖ₊₁ 都可写成 (p−1)/4，p 为模四余一的素数，且 iₙ₊₁=i₀。以 “Also, there is” 起首的第二句另行要求存在同一区间的循环排列 (j₀,…,jₙ)，满足 j₀=0、jₙ=1，并使每条有向边的 jₖ²+jₖ₊₁ 都可写成 (p+1)/4，p 为模四余三的素数，且 jₙ₊₁=j₀。 https://arxiv.org/pdf/1309.1679v9#page=14"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 Fin、Equiv、Fin.last、finRotate 与 Nat.Prime。对应性依赖正整数与正自然数的一一对应、有限双射、循环后继，以及自然数与整数算术在非负差值上的一致性。固定起点后的末项必要性来自孙智伟的模三论证。",
+        "domains": "正整数对应到 ℕ 中满足 0<n 的值。位置和排列值都取 Fin (n+1)。取出自然数值后，平方、加法、乘法、减一与 Nat.Prime 检查均在自然数上进行。",
+        "evidence": {
+          "audit_sha256": "a85ba5813303942d7a5424c05e4a2239afd30d7f5b6f1f115dcf397ab457a980",
+          "owner_pull_request": 1,
+          "proposal_sha256": "876c785837404fd640e661e81f2ce770a1e6f775f5f4df9cd617ec21b0b8f8f4"
+        },
+        "nonvacuity": "备注第二个见证在 n=9 时为 (0,3,6,9,2,4,5,8,7,1)，共十项。顺次并计入闭合边得到 11,59,179,331,31,83,131,283,199,3，逐项试除至平方根均为素数。 https://arxiv.org/pdf/1309.1679v9#page=14",
+        "preparer": "site-publication-5ea317ed9298e0e52ada1c239bea929bdb7ff47a",
+        "reviewer": "site-review-uQyVFhBfvwvbX7Bkx84PleSBfpVCe4cR6gBH26nI5HQ",
+        "source_sha256": "a80fb458c414c40178de22fc186ad7d38354b963c475e2ffa154d30481246f4a",
+        "target_digest": "455ce8a21def33303484f27d3ef4bd51805e8711130a2a89278b15be1faf4ac7"
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page 14, Conjecture 3.15, second existence assertion, beginning “Also, there is”, dated 16 September 2013.",
+        "path": "README.md",
+        "prior_credit": "Sun stated the conjecture in 2013, proved the necessity of the last entry after fixing the first entry at zero, and gave a witness with ten entries for the parameter value nine in Remark 3.15.",
+        "revision": "5ea317ed9298e0e52ada1c239bea929bdb7ff47a",
+        "sha256": "a80fb458c414c40178de22fc186ad7d38354b963c475e2ffa154d30481246f4a"
+      },
+      "state": "ready",
+      "target_digest": "455ce8a21def33303484f27d3ef4bd51805e8711130a2a89278b15be1faf4ac7"
     }
   }
 }
