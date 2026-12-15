@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 使前件为假。最小有效 n=1，有两项。n=2 有三项，n=4 有五项。正整数域排除负数，并且无上界。",
+      "clause": "positive-parameter",
+      "conclusion": "对每个合格的 n，都须提供该区间的一个循环排列，满足首项、末项与所有边的条件。在正整数与正自然数间转换时，区间与结论保持相同。",
+      "definitions": "正整数集合 {m∈ℤ | 1≤m} 与 {n∈ℕ | 0<n} 经自然数嵌入一一对应。其值给出上端点 n，区间元素个数为 n+1。",
+      "dependencies": "由 0<n 得 1≤n 及 2≤n+1，故位置 0、最后位置 n 与数值 1 都有预期的自然数值。外层蕴含式给出正性，后件给出见证义务。",
+      "hypotheses": "外层仅要求 0<n，故奇数、偶数、合数都在范围内。猜想 3.9 的 n≠2,4 和猜想 3.14 的 n≠4 各属于其本身。",
+      "nonvacuity": "n=1 取 (0,1)，两个检查值均为 3。n=2 取 (0,2,1)，检查值为 7,19,3。n=4 取 (0,3,2,4,1)，检查值为 11,43,31,67,3。",
+      "quantifiers": "首句的 any positive integer 同时支配 “Then there exists” 和 “Also, there is”。在本支先任取 n≥1，再为这个 n 选取 e，即 ∀ n : ℕ, 0 < n → ∃ e。e 可随 n 改变。",
+      "scope_and_credit": "README 第 13 行与 Target 第 4 行对应孙智伟在猜想 3.15 首句所设的共同参数域。备注中的 n=9 属于此全称范围。 https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时端点只允许恒等双射，对应 (0,1)。对 n≥1，最后位置 n 与位置 0 相异，且 e 在任何相异位置上的值必相异。",
+      "clause": "permutation-existence",
+      "conclusion": "对每个正 n，纸面见证与 Lean 见证可按逐项取值或由排列构造双射来双向转换，位置、条目、端点和边的检查值均相同。",
+      "definitions": "Fin (n+1) 的元素由 0≤k<n+1 的自然数代表。双射 e 的每个输出为一个值 jₖ。单射禁止重复条目，满射保证 0,…,n 均出现。反过来，把各数恰好列一次的纸面排列给出这个双射，逆映射取值所在位置。",
+      "dependencies": "Fin 负责有界位置和值，Equiv 给出双射，取值及回构使用 Fin 以数值判定相等。finRotate 赋予位置上的循环顺序。",
+      "hypotheses": "固定 n≥1。位置与值各有 n+1 个。首末等式和全边素性约束容许的双射。循环方向由位置的后继给定。",
+      "nonvacuity": "n=9 的第二个纸面实例按序列 (0,3,6,9,2,4,5,8,7,1) 定义 e。每个值 0,…,9 恰出现一次。此同一序列满足两个端点与十条边的素性。",
+      "quantifiers": "固定任意 n≥1 后存在一个 e。两个端点等式与 ∀ k 的边条件均在同一个 ∃ e 的作用域内。每个 n 可以有多个见证，两支可分别取见证。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行对应孙智伟第二个存在断言中的 circular permutation。第二个十项实例出自他的备注 3.15。 https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j₁ 与 j₀ 相异，故 1≤j₁≤n。n=1 时 j₁=1，首条边检查值为 3。备注第二个实例中 j₁=3，首条边检查值为 11。",
+      "clause": "first-entry",
+      "conclusion": "线性写法由 j₀=0 固定起点，从最后位置返回的条目也是 0。首项的外出边检查化为 4j₁−1 的素性。",
+      "definitions": "左侧 0 是 Fin (n+1) 的起始位置，右侧 0 是同一有限类型中的值零。取自然数值即 j₀=0。",
+      "dependencies": "用 Fin 中的 0、e 的满射性和单射性定位零。循环移位同时移动所有位置，保持每条边的有序条目。",
+      "hypotheses": "0<n 且 e 是双射，值 0 在每个排列中恰出现一次。沿固定方向循环移位可把该值移到首位并保留有向边。",
+      "nonvacuity": "n=9 的实例中 e(0)=0，沿方向下一项为 3，前一项为 1，首项同时参与 0→3 与 1→0。",
+      "quantifiers": "对每个 n≥1，所选 e 必须满足 e(0)=0。这是 ∃ e 内的等式，同一 e 还须满足末项与逐边条件。",
+      "scope_and_credit": "README 第 5 行和 Target 第 6 行落实孙智伟在第二支写明的起点。第一支的原句可自由选择起始位置。 https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时最后位置就是位置 1，闭合边为 1→0。局部命题的 x+y>1 正好避免把该边的素数 3 当作大于 3 的三的倍数。给定两端时所有正 n 的闭合检查值均为 3。",
+      "clause": "last-entry",
+      "conclusion": "若 jₙ≠1，则由 jₙ≠j₀=0 有 jₙ≥2。对 jₙ→0 用局部命题得 3∣jₙ，再沿 jₙ₋₁→jₙ 倒推至 j₁。倒推的其余两端是互异正数，满足 x+y>1。于是所有非零条目均被 3 整除，与其中含 1 矛盾，故 jₙ=1。",
+      "definitions": "Fin.last n 的自然数值为 n。由 n≥1，Fin (n+1) 中的 1 的自然数值确为 1，故等式等同于 jₙ=1，且 1 是闭合边 1→0 的出发点。",
+      "dependencies": "使用 Fin.last 的数值、有限双射的单射与满射、finRotate 的闭合行为及模三的平方剩余。模三倒推以见证已具有的逐边素性为前提。",
+      "hypotheses": "备注先证局部命题。若 x,y∈{0,…,n}，x+y>1，3∣y 且 p=4(x²+y)−1 为素数，则 3∣x。若 3∤x，则 p≡x²−1≡0 (mod 3)，又 x²≥x 使 p>3，矛盾。",
+      "nonvacuity": "n=9 的实例末尾为 7、1。边 7→1 与 1→0 给出 199 与 3。该实例展示端点可与逐边条件同时满足。",
+      "quantifiers": "对每个 n≥1，所选 e 必须同时满足 e(0)=0 与 e(Fin.last n)=1。备注的必要性对每一个以 0 开头且已满足所有减一素性检查的循环排列成立。",
+      "scope_and_credit": "README 第 5 行及 Target 第 6 行保留第二支明示的末项。必要性论证与 n=9 的例子归功于孙智伟的备注 3.15。 https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "位置 n−1 的后继为 n，位置 n 的后继为 0。n=1 时 n−1=0，仍检查方向相反的 0→1 和 1→0 两条边。",
+      "clause": "cyclic-successor",
+      "conclusion": "遍历位置给出 n 条线性相邻边及一条 jₙ→j₀ 的闭合边。固定端点后，该边为 1→0，检查值为 3。",
+      "definitions": "令 r(k)=(k+1) mod (n+1)。当 k<n，r(k)=k+1。当 k=n，r(k)=0。Lean 的 finRotate (n+1) 按此推进位置，e(r(k)) 取下一项。纸面通过 jₙ₊₁=j₀ 表示同一取值。",
+      "dependencies": "finRotate 的正向循环后继、Fin.last 与 e 的函数应用共同实现闭合边。将 e 应用于后继位置，使闭合也用同一排列。",
+      "hypotheses": "n≥1 保证循环有至少两个位置，e 已确定每个位置的唯一条目。后继作用于位置 k，随后才用 e 取值。",
+      "nonvacuity": "n=9 的第二个实例中，位置 8 的值为 7，后继位置 9 的值为 1。位置 9 回到位置 0，产生末尾两个检查值 199、3。",
+      "quantifiers": "选定同一个 e 后，对每个 k : Fin (n+1) 使用唯一的后继位置。纸面上的 k∈{0,…,n} 包含须检查的 k=n。",
+      "scope_and_credit": "README 第 5 行的闭合约定和 Target 第 8 行的 finRotate 对应孙智伟列出的末项 jₙ²+j₀。 https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时 s=y≥1，y=0 时 s=x²≥1。若 x=n，则 y≤n−1，故 s≤n²+n−1。若 x≤n−1，则 s≤(n−1)²+n≤n²+n−1。互异条目对的上界在 (n,n−1) 取得，额外的端点或素性条件可能限制可用边。",
+      "clause": "directed-square-plus-successor",
+      "conclusion": "Target 取到纸面本边 jₖ²+jₖ₊₁ 的同一个自然数。n=9 的实例中 9→2 给 331，反向 2→9 给 51=3·17。",
+      "definitions": "先将当前位置的值 x 平方，再加上未平方的后继值 y。两个 Fin 值均先转换为自然数。完整检查量为 4s−1，末尾减一作用于整体的 4s。",
+      "dependencies": "由 finRotate 固定下一位置，用 e 取有序条目。Fin 到 ℕ 的取值保持区间数值，随后使用 ℕ 的幂及加法。",
+      "hypotheses": "0≤x,y≤n。因 n≥1，r(k) 与 k 不同，e 的单射性给出 x≠y，故 x,y 至少一个为正，且 s≥1。",
+      "nonvacuity": "备注中 9→2 的 s=83，4s−1=331，经试除至 18 为素数。闭合边 1→0 给 s=1，达到本表达式的下界。普通差分 x−y 或平方减后继 x²−y 的代入都会改变核查的公式。",
+      "quantifiers": "固定任意合格的 n 和所选 e。对每个 k，当前值 x=(e k).val 和后继值 y=(e(r(k))).val 唯一确定。s=x²+y 由该有序对决定。",
+      "scope_and_credit": "README 第 5 行和 Target 第 8 行的括号内对应孙智伟猜想 3.15 第二句的有向平方加后继项。原文 3.5(ii) 的普通差分和 3.7 的平方减后继各有自己的有限域题设。 https://arxiv.org/pdf/1309.1679v9#page=14 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小 s 为 1，p=3 为最小可能素数。s=0 只可能来自 x=y=0，双射上的相邻位置排除此情形。n=1 时两条边均给 p=3，允许素数重复。",
+      "clause": "minus-prime",
+      "conclusion": "对每一条边，Lean 的自然数素性与原文的模四余三素数表示等价。余数条件已由 p=4s−1 推出。",
+      "definitions": "s 是平方加后继。若原文 s=(p+1)/4，则 p+1=4s，因此 p=4s−1。若 Nat.Prime (4s−1) 成立，取 p=4s−1，得 p≡3 (mod 4)、p+1=4s，再精确整除回得原式。",
+      "dependencies": "Nat.Prime 表达自然数的通常素性。正的 s 使乘四减一与整数减法对应，模四等式给出原文的余数与取商所需的整除。",
+      "hypotheses": "e 的单射与 n≥1 使相邻值互异且 s≥1。因 4s≥4，ℕ 的减一无截断。p 可视为整数素数，也可视为同值的自然数素数。原文的除法由 p≡3 (mod 4) 保证为整除。",
+      "nonvacuity": "备注第二个实例的第一边 0→3 给 s=3、p=11，闭合边 1→0 给 s=1、p=3，两边均满足对应的 (p+1)/4 等式。第一支同样的换算给 p=4s+1，首个 n=9 实例的闭合素数为 101。",
+      "quantifiers": "对每个合格 n 的一个见证 e，所有边各有其素数 p。原文逐边出现的 p 由该边的 s=x²+y 唯一决定，故用 ∀ k, Nat.Prime (4s−1) 消去每边的 ∃ p。",
+      "scope_and_credit": "README 第 5 行及 Target 第 8 行的减一素性对应孙智伟第二支的 (p+1)/4 和模四余三。第一支的纸面形式 (p−1)/4 对应加一。 https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从 k=0 的首边检查至 k=n 的闭合边。n=1 时域内有两个位置，两个检查值均为 3。正 n 的末项条件使最后一次检查等于 Nat.Prime 3。",
+      "clause": "all-edges",
+      "conclusion": "一个 e 成为见证，当且仅当两个端点等式成立，且每条有向边（含 jₙ→j₀）均通过素性检查。对固定 n，一个位置失败即淘汰此 e。",
+      "definitions": "Fin (n+1) 的 k 与位置 0≤k≤n 一一对应。每个 k 唯一标记从该项到下一项的有向边。全称范围与原文的 “all the n + 1 numbers” 一致。",
+      "dependencies": "范围由 Fin 的上界决定，finRotate 决定后继，e 的同一绑定决定全部有向条目，Nat.Prime 检查各位置。",
+      "hypotheses": "端点合取与 ∀ k 中的条件同时约束同一 e。每条边使用相同算式，该边的素数值取决于该边的条目。",
+      "nonvacuity": "n=9 的第二个实例，对十个 k=0,…,9 得 11,59,179,331,31,83,131,283,199,3。对照 n=3 的候选 (0,2,3,1)，虽然满足两个端点，但边 2→3 给 27，故该排列无法作为见证。",
+      "quantifiers": "在 ∀ n≥1、∃ e 之后，内层 ∀ k 遍历固定 e 的全部 n+1 个位置。每个 k 的存在素数 p 由等式 p=4(jₖ²+jₖ₊₁)−1 确定。",
+      "scope_and_credit": "README 第 5 行及 Target 第 7 行对应孙智伟对 n+1 个检查值的全称要求。备注第二个例子为所有位置同时通过的见证。 https://arxiv.org/pdf/1309.1679v9#page=14",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "876c785837404fd640e661e81f2ce770a1e6f775f5f4df9cd617ec21b0b8f8f4",
+  "repository": "lean4human/L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour",
+  "reviewer_operation": "site-review-uQyVFhBfvwvbX7Bkx84PleSBfpVCe4cR6gBH26nI5HQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 paper.txt 首页第 1、3、5、10 行给出期刊卷期和页码 134–155、题名、作者 Zhi-Wei Sun 以及 arXiv:1309.1679v9 的 2020 年 3 月 2 日版次。登记 DOI 中的 arXiv 编号与该版本标识对应。印刷第 14 页在固定文本第 571 行起首。第 587–593 行为猜想 3.15，第 595–603 行为备注 3.15。作者在猜想题注中标明 2013 年 9 月 16 日。原文的 “Let n by any positive integer” 按 “Let n be any positive integer” 释读。本次所读文本的 SHA-256 为 9d21f9eb5a67841b9d157ef5b3dcaea87b34fac9e3a4125d3eb94cefe20a3d9a。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=14\n\n永久题号 L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour 和内部编号 6b20ba506b60a4682e2f292f 取自当前管理快照。管理快照和 review-context.json 均给出修订 4，审核状态为 awaiting_review，来源提交为 5ea317ed9298e0e52ada1c239bea929bdb7ff47a。稿件、目标与发布准备链接指向该提交。README 第 23 行记载上一轮来源提交 1c519b4044dec56e5718d377a65e3ae6d379bbe6。重算 Target.lean 的 SHA-256 为 455ce8a21def33303484f27d3ef4bd51805e8711130a2a89278b15be1faf4ac7，同时匹配当前审核坐标和上一轮目标摘要。目标的 UTF-8 字节含末尾换行，与当前登记的 leanStatement 解码结果逐字相等。当前 README 的 SHA-256 为 a80fb458c414c40178de22fc186ad7d38354b963c475e2ffa154d30481246f4a。 https://github.com/lean4human/L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour/blob/5ea317ed9298e0e52ada1c239bea929bdb7ff47a/README.md https://github.com/lean4human/L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour/blob/5ea317ed9298e0e52ada1c239bea929bdb7ff47a/lean/targets/proposition/Target.lean\n\nREADME 第 1、5、9、13 行分别与主登记、英文翻译及预览的标题、陈述、来源和假设相同，标题比对去除 Markdown 标记。第 17、19、21 行分别与登记的作者、原猜想定位和贡献信息一致。第 27 行与中文登记题面逐字相等。中文保留任意正整数参数、同一循环排列的两个端点、逐边全称范围和闭合约定。八条提案锚点逐字匹配当前题面和目标，八条对应审计仍成立。 https://github.com/lean4human/L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour/blob/5ea317ed9298e0e52ada1c239bea929bdb7ff47a/README.md https://github.com/lean4human/L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour/blob/5ea317ed9298e0e52ada1c239bea929bdb7ff47a/lean/targets/proposition/Target.lean\n\n原文两支共享 ∀ n≥1，各有自己的 ∃ 排列。第一支逐边令 p=4(iₖ²+iₖ₊₁)+1，余数为 1，且没有指定端点。第二支逐边令 p=4(jₖ²+jₖ₊₁)−1，余数为 3，显式要求 j₀=0、jₙ=1。若 P₊(n)、P₋(n) 表示各支的存在命题，∀ n≥1 (P₊(n)∧P₋(n)) 等价于 (∀ n≥1 P₊(n))∧(∀ n≥1 P₋(n))，因此将两条存在性断言分别登记时，可保留作者编号与各自的量化范围。本题定位到 “Also, there is”。第一支在备注中的实例为 (0,1,2,3,4,6,9,7,8,5)，逐边素数为 5,13,29,53,89,181,353,229,277,101，末项为 5。第二支实例为 (0,3,6,9,2,4,5,8,7,1)，逐边素数为 11,59,179,331,31,83,131,283,199,3。两组均独立按循环取后继与试除至平方根复核。 https://arxiv.org/pdf/1309.1679v9#page=14\n\n第 10–11 页猜想 3.5（与 Qing-Hu Hou 合提）的第一支对每个有限域 𝔽_q、q>7，排列全域，逐边和须生成 𝔽_q 的阶 q−1 的乘法群。q=7 排除，q=8 纳入，q 可为素数幂。第二支含两个存在断言。对奇素数 p=2m+1，p>19 时在 1,…,m 上求相邻和见证，p>13 时另求有向相邻差 iₖ−iₖ₊₁ 的见证，末尾为 iₘ−i₁。两断言各用模 p 原根，即非零剩余类的乘法阶为 p−1。p=13 排除在差分范围，p=19 属于差分范围但未过和的严格门槛。第 11 页 3.7 中，素数 p=2m+1>11 时分别要求平方加后继和平方减后继为二次剩余，p>13 时分别要求这两种式子为原根，均在 1,…,m 上求各自的循环排列。平方减后继的方向是 x²−y，闭合边把最后一项的平方减去第一项。第 12 页 3.9 要求相邻和与 n−1、n+1 同时互素，端点为 0、n，范围排除 n=2,4。本题 3.15 的减号作用于 4(x²+y)，谓词为自然数素性。 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=14\n\n第一条引文在中英文均定位第 14 页第二个存在断言，归孙智伟，题注年份为 2013 年，固定版年份为 2020 年。第二条引文定位同页备注。固定文本第 595–601 行给出模三论证。若按逐边条件得到的素数对应一条终点被三整除且两端之和大于一的边，则起点也被三整除。从回到零的闭合边往前追溯，若末项大于一，每个非零条目都会被三整除，与排列包含一矛盾。这一论证给出固定首项为零时的末项必要性。备注引作相关数据的 OEIS A227456 见第 18 页文献 [10]。 https://arxiv.org/pdf/1309.1679v9#page=14 https://arxiv.org/pdf/1309.1679v9#page=18\n\n当前英文备注定位写明 “the second permutation in the final display for the parameter value nine”。固定文本第 602 行写明参数为九，第 603 行的第二个排列恰列出从零到九的十个条目。管理登记与 README 第 21 行的贡献信息均使用 “with ten entries for the parameter value nine”。中文定位也指向参数为九的第二个排列。实例归功于孙智伟，登记的普遍存在性仍为开放猜想。上一轮对英文定位和贡献署名的意见已解决。 https://arxiv.org/pdf/1309.1679v9#page=14 https://github.com/lean4human/L4H-20261215-035600-292F-CircularSquareSuccessorPrimesThreeModuloFour/blob/5ea317ed9298e0e52ada1c239bea929bdb7ff47a/README.md",
+  "source_digest": "a80fb458c414c40178de22fc186ad7d38354b963c475e2ffa154d30481246f4a",
+  "target_id": "proposition"
+}
