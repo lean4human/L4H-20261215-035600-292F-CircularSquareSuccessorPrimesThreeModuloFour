@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "455ce8a21def33303484f27d3ef4bd51805e8711130a2a89278b15be1faf4ac7",
       "source": {
-        "revision": "1c519b4044dec56e5718d377a65e3ae6d379bbe6",
+        "revision": "5ea317ed9298e0e52ada1c239bea929bdb7ff47a",
         "path": "README.md",
-        "sha256": "dd8b3d44c925c2f6a635df98c27763880bc9fe327dfa1da0882a39b7d8ec8e8a",
+        "sha256": "a80fb458c414c40178de22fc186ad7d38354b963c475e2ffa154d30481246f4a",
         "authors": [
           "Zhi-Wei Sun"
         ],
         "locator": "Page 14, Conjecture 3.15, second existence assertion, beginning “Also, there is”, dated 16 September 2013.",
-        "prior_credit": "Sun stated the conjecture in 2013, proved the necessity of the last entry after fixing the first entry at zero, and gave a witness for size nine in Remark 3.15."
+        "prior_credit": "Sun stated the conjecture in 2013, proved the necessity of the last entry after fixing the first entry at zero, and gave a witness with ten entries for the parameter value nine in Remark 3.15."
       },
       "reading": {
         "en": {
