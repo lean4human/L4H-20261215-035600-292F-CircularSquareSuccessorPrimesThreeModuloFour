@@ -12,6 +12,20 @@ Zhi-Wei Sun, Some new problems in additive combinatorics, Nanjing Univ. J. Math.
 
 Let $n$ be any positive integer.
 
+## Source attribution
+
+Authors: Zhi-Wei Sun
+
+Location: Page 14, Conjecture 3.15, second existence assertion, beginning “Also, there is”, dated 16 September 2013.
+
+Sun stated the conjecture in 2013, proved the necessity of the last entry after fixing the first entry at zero, and gave a witness with ten entries for the parameter value nine in Remark 3.15.
+
+Previous manuscript commit: `1c519b4044dec56e5718d377a65e3ae6d379bbe6`
+
+## 中文题面
+
+是否总存在 $\{0,1,\ldots,n\}$ 的一个循环排列 $(j_0,j_1,\ldots,j_n)$，满足 $j_0=0$、$j_n=1$，且对每个 $k=0,\ldots,n$，$4(j_k^2+j_{k+1})-1$ 都是素数？这里规定 $j_{n+1}=j_0$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
